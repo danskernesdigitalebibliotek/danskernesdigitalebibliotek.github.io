@@ -8,3 +8,4 @@
   - [Release process](/release-process.md)
   - [Hotfix releases](/hotfix-releases.md)
   - [Vendor updates](/vendor-updates.md)
+  - [Documentation site](/documentation-site.md)

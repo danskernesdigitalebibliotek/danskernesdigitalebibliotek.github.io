@@ -27,3 +27,6 @@ project publishes its own documentation, linked below.
   Handling releases outside of the normal release process.
 - [Vendor updates](vendor-updates.md)
   Handling updates to third party code used by our projects.
+- [Documentation site](documentation-site.md)
+  How this site and the project documentation are put together, and
+  how to add to them.
