@@ -1,95 +1,100 @@
 # Release process
 
-In the past, the release process was complicated, due to several GitHub repos, depending on eachother.
+The library sites are released from
+[dpl-web](https://github.com/danskernesdigitalebibliotek/dpl-web)
+every other week:
 
-Now, with the dpl-web mono-repo it's pretty easy.
+1. **Tuesday in even weeks:** the development team creates the
+   release, deploys it to staging and announces it to DDF.
+2. DDF tests and approves the release on staging.
+3. The development team prepares the deployment pull request and
+   hands it to the platform team.
+4. **Thursday:** the platform team deploys the release to production.
 
-For non-scheduled hotfix releases, consult the [hotfix release documentation](hotfix-releases.md).
+Fixes that can't wait for the next release go out as [hotfix
+releases](hotfix-releases.md).
 
-# Creating the release
+## Create the release
 
-1. [Create a pull request from the `develop` branch against `main`.](https://github.com/danskernesdigitalebibliotek/dpl-web/compare/main...develop)
-2. Wait for Github Actions to run and turn green.
-3. Merge the pull request.
-4. [Create a new
-   release](https://github.com/danskernesdigitalebibliotek/dpl-web/releases/new)
-   1. Click "Select tag" => "Create new tag". 
-   2. Enter a tag in the format of YYYY.WW.XX (e.g. 2026.10.1)
-   3. Select `main` as target.
-   4. Click "Generate release notes" to automatically fill out the title
-      and description.
-   5. Ensure that "Set as the latest release" is selected before
-      publishing the release.
-5. Your release will now build. It may take ~10 minutes, and you can see the process in [the actions tab of the repo.](https://github.com/danskernesdigitalebibliotek/dpl-web/actions)
+1. [Create a pull request from `develop` against
+   `main`](https://github.com/danskernesdigitalebibliotek/dpl-web/compare/main...develop).
+2. Wait for the GitHub Actions checks to pass, and merge the pull
+   request.
+3. [Create a new
+   release](https://github.com/danskernesdigitalebibliotek/dpl-web/releases/new):
+   1. Click "Select tag" => "Create new tag", and enter the version
+      (see [Versions](#versions)), e.g. `2026.48.0`.
+   2. Select `main` as target.
+   3. Click "Generate release notes" to fill out the title and
+      description.
+   4. Ensure that "Set as the latest release" is selected, and publish
+      the release.
+4. The release builds in about 10 minutes. Follow it in [the actions
+   tab](https://github.com/danskernesdigitalebibliotek/dpl-web/actions).
+   When it's done, it's on [the releases
+   page](https://github.com/danskernesdigitalebibliotek/dpl-web/releases).
 
-Once it is done, your release will be visible on [the releases page](https://github.com/danskernesdigitalebibliotek/dpl-web/releases), and have all the necessary assets/packages linked in the description.
+### Versions
 
+Versions are `YEAR.WEEK.PATCH`: the year and week number of the
+Tuesday the release is created, without leading zeroes, and a patch
+number starting at `0`. Increase the patch number when the release has
+to be created again, for instance if packaging failed, and for
+[hotfix releases](hotfix-releases.md).
 
-# Deployment to staging and announcement
+## Update Jira
 
-After creating a release, the torch passes to the DDF team to test and
-approve the release before the final deployment to production.
+On the [DDF Jira
+board](https://reload.atlassian.net/jira/software/c/projects/DDF/boards/835):
 
-## Deployment to staging
+1. Rename the `UPCOMING` release to the version.
+2. Mark it as released.
+3. Create a new unreleased `UPCOMING` release, if it isn't created
+   automatically.
 
-In order to deploy the new release to staging so that DDF can test it,
-refer to [Platform
+## Deploy to staging
+
+Deploy the release to staging by following the [platform
 runbook](https://danskernesdigitalebibliotek.github.io/dpl-platform/#/runbooks/how-release-a-new-version-for-approval-testing).
-This will require access to Azure in order to run the deployment.
+This requires access to Azure.
 
-## JIRA and communication
+## Announce the release
 
-That was the technical part, now you need to tell somebody about your
-shiny new release.
+Create a topic in the `#DDF+` Zulip channel named after the release,
+e.g. `Release 2026.48.0`, with:
 
-On the
-[DDF Jira board](https://reload.atlassian.net/jira/software/c/projects/DDF/boards/835)
- (this obviously requires Jira access):
-
-1. Rename the `UPCOMING` release to the released version.
-2. Mark the release as released.
-3. Create a new unrelased `UPCOMING` release if it doesn't happen automatically.
-4. When the release has been [deployed to
-   staging](#deployment-to-staging), tell DDF by creating a new topic
-   in the the `#DDF+` Zulip channel with the release name in the
-   subject and links to the release on staging and the release notes
-   for the projects that has contributed to the release. Take a look
-   at past release announcements in Zulip for an
-   [example](https://reload.zulipchat.com/#narrow/channel/419623-DDF.2B/topic/Release.202024.2E46.2E0/near/482035323)
-
-# Approval and deployment preparation
-
-When DDF has tested and approved the new release, they will annouce it
-in the above mentioned topic.
-
-To simplify handover, the development team prepares the deployment
-pull request. This is the [pull request part of the release
-runbook](https://danskernesdigitalebibliotek.github.io/dpl-platform/#/runbooks/weekly-release?id=procedure-make-the-release-pull-request).
-
-For regular releases the deployment pull request should be handed over
-to the platform team the day before the deployment, so they can run it
-early in the day.
-
-# Deployment to production
-
-The deployment to production is mostly handled by the platform team,
-but it's occasionally taken care of by the development team.
-
-The procedure is described in the
-[runbook](https://danskernesdigitalebibliotek.github.io/dpl-platform/#/runbooks/weekly-release?id=procedure-release-the-approved-release).
-
-As the deployment takes some time, it's important to post updates to
-the topic to keep DDF in the loop. In particular:
-
-* Who's doing what.
-* When they're doing it (when starting, with occasional status
-  updates).
-* What they're doing (deploying sites, redeploying failed deploys,
-  syncing moduletest sites).
-* When they're interrupted (taking a pause to go home to carry on, for
-  instance).
-* When it's done.
+- A link to the release on staging.
+- A link to the release report of the Jira release, which DDF uses
+  for the release notes.
+- A mention of the people at DDF testing the release.
 
 See [Release
-2025.4.0](https://reload.zulipchat.com/#narrow/channel/419623-DDF.2B/topic/Release.202025.2E4.2E0)
+2026.48.0](https://reload.zulipchat.com/#narrow/channel/419623-DDF.2B/topic/Release.202026.2E48.2E0/near/643313206)
 for an example.
+
+## Approval and the deployment pull request
+
+DDF announces in the topic when they have tested and approved the
+release.
+
+The development team then makes the deployment pull request, as
+described in the [pull request part of the release
+runbook](https://danskernesdigitalebibliotek.github.io/dpl-platform/#/runbooks/weekly-release?id=procedure-make-the-release-pull-request),
+and hands it to the platform team on Wednesday, so they can deploy
+early on Thursday.
+
+## Deploy to production
+
+The platform team usually deploys to production, but the development
+team sometimes does it. Follow the
+[runbook](https://danskernesdigitalebibliotek.github.io/dpl-platform/#/runbooks/weekly-release?id=procedure-release-the-approved-release).
+
+The deployment takes a while, so post updates in the release topic to
+keep DDF in the loop:
+
+- Who's doing what.
+- When they start, with status updates along the way.
+- What they're doing (deploying sites, redeploying failed deploys,
+  syncing moduletest sites).
+- When they're interrupted, and when they carry on.
+- When it's done.
