@@ -1,55 +1,33 @@
 # Hotfix releases
 
-Sometimes it may be necessary to create releases outside of [the standard 
-release process](release-process.md). Typical situations involve critical security
-updates or bug fixes. 
+Sometimes a release can't wait for [the regular release
+process](release-process.md), typically for critical security updates
+or bug fixes. A hotfix release contains only the needed changes, not
+everything that has happened on `develop` since the last release.
 
-The important part of this work is that such releases only include a limited set
-of changes instead of all development that's happened since the last release.
+## Create the hotfix release
 
-## Creating an extraordinary release
+Hotfixes to a release are made on a branch named after it, with `x`
+as patch number: hotfixes to `2026.18.0` go on `2026.18.x`. Create the
+branch from the release's tag and push it, unless an earlier hotfix
+already did. The release doesn't have to be the latest one.
 
-Hotfix releases basically follow the same procedures as regular
-releases, with a few adjustments:
+Apply the changes to the hotfix branch, preferably by pull requests
+against it. Hotfixes can span several versions, need several changes
+and be urgent, so pull requests aren't required. Every change must
+also be on `develop`, or have an open pull request against it.
 
-When creating the first hotfix release for an existing version, a
-branch is created for hotfixes to that version, regardless of whether
-its the latest release.
+Then [create the release](release-process.md#create-the-release) the
+regular way, except:
 
-For instance, if creating a hotfix for `2026.18.0`, a branch of that
-tag named `2026.18.x` is created and pushed.
+- Skip the pull request against `main`.
+- Increase the patch number of the version, e.g. `2026.18.1`.
+- Select the hotfix branch as target, not `main`.
 
-The needed changes is applied to this branch, preferably by opening
-pull request against it, but as hotfixes can span multiple versions,
-require multiple changes and have a time pressure element, this is not
-a hard requirement.
+Release notes are mostly empty when changes went in without pull
+requests, so add a few words about what the hotfix fixes.
 
-Do take care that changes applied to hotfixes is either already on
-`develop`, or has an existing pull request.
-
-When the required changes is ready on the hotfix branch, a release is
-created on it just like it's done for normal releases on `main`
-(example using a hotfix for `2026.18.0`):
-
-1. [Create a new
-   release](https://github.com/danskernesdigitalebibliotek/dpl-web/releases/new)
-   1. Click "Select tag" => "Create new tag". 
-   2. Enter a tag in the format of YYYY.WW.XX (e.g. 2026.18.1)
-   3. Select `2026.18.x` as target.
-   4. Click "Generate release notes" to automatically fill out the title
-      and description.
-   5. Ensure that "Set as the latest release" is selected before
-      publishing the release.
-2. Your release is build. It may take ~10 minutes, and you can see the
-   process in [the actions tab of the
-   repo.](https://github.com/danskernesdigitalebibliotek/dpl-web/actions)
-   
-The release notes will be rather empty if the fixes were applied
-without pull requests, so adding a few words describing the nature of
-the hotfix is preferable.
-   
-If creating a hotfix on an existing hotfix, simply reuse the hotfix branch. 
-   
 ## Deploy the release
 
-To deploy the release follow [the standard deployment and annoncement process](release-process.md#deployment-to-staging-and-announcement).
+Deploy and announce the release like a regular release, from
+[Deploy to staging](release-process.md#deploy-to-staging) and on.
