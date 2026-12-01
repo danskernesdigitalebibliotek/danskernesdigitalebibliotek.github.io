@@ -18,3 +18,12 @@ project publishes its own documentation, linked below.
 - [DPL Platform](https://danskernesdigitalebibliotek.github.io/dpl-platform/)
   The Lagoon and Kubernetes based hosting platform which hosts the
   production and development sites.
+
+## General
+
+- [Release process](release-process.md)
+  The steps needed to create a new release of the library sites.
+- [Hotfix releases](hotfix-releases.md)
+  Handling releases outside of the normal release process.
+- [Vendor updates](vendor-updates.md)
+  Handling updates to third party code used by our projects.
